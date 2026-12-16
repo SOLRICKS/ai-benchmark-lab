@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CUDA Attention — AI Benchmark Lab</title>
+<style>
+* { box-sizing: border-box; }
+body { margin: 0; padding: 14px; background: #fafafa; font: 14px/1.45 Arial, Helvetica, sans-serif; color: #e5e5e5; }
+.card { width: 100%; max-width: 768px; margin: 0 auto; border: 1px solid #353535; border-radius: 17px; background: #1b1b1b; padding: 16px; }
+.eyebrow, .sub, .foot { color: #ccc; font-size: 13px; }
+h1 { margin: 13px 0 11px; font-size: 18px; line-height: 1.3; font-weight: 700; }
+.sub { margin: 0; }
+.kpis { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 15px; }
+.kpi strong { display: block; color: #50d9ac; font-size: 24px; font-weight: 600; }
+.kpi p { margin: 17px 0 0; color: #ccc; font-size: 15px; }
+hr { border: 0; border-top: 1px solid #393939; margin: 21px 0; }
+.label { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; font-size: 14px; margin-bottom: 10px; }
+.label strong { white-space: nowrap; font-size: 15px; }
+.track { height: 27px; background: #30313a; border-radius: 8px; overflow: hidden; }
+.fill { height: 100%; border-radius: 8px; }
+.baseline { width: 100%; background: #788499; }
+.candidate { width: 10.88788%; background: #38c99d; }
+.measure + .measure { margin-top: 13px; }
+.validation { display: flex; justify-content: space-between; align-items: center; gap: 10px; font-size: 14px; }
+.validation > span:last-child { color: #ccc; font-size: 13px; white-space: nowrap; }
+.check { display: inline-flex; align-items: center; justify-content: center; width: 14px; height: 14px; border: 1px solid #50d9ac; color: #50d9ac; border-radius: 50%; font-size: 10px; margin-right: 8px; vertical-align: 1px; }
+.foot { margin: 18px 0 0; }
+@media (max-width: 400px) { .kpi p { font-size: 13px; } .label { font-size: 12px; } .label strong { font-size: 13px; } }
+</style>
+</head>
+<body>
+<main class="card" aria-label="Preliminary CUDA attention benchmark">
+<div class="eyebrow">AI BENCHMARK LAB / PERFORMANCE ANALYSIS</div>
+<h1>CUDA Attention</h1>
+<p class="sub">FP16 · 2048 Tokens · 8 Heads · 10,000 Iterations · Warm Execution</p>
+<div class="kpis">
+<div class="kpi"><strong>9.18×</strong><p>Speedup</p></div>
+<div class="kpi"><strong>97.49%</strong><p>Allocated VRAM reduction</p></div>
+</div>
+<hr>
+<div class="measure"><div class="label"><span>SDPA Math Backend</span><strong>2.024 ms/op</strong></div><div class="track" aria-hidden="true"><div class="fill baseline"></div></div></div>
+<div class="measure"><div class="label"><span>SDPA Auto Dispatch</span><strong>0.220 ms/op</strong></div><div class="track" aria-hidden="true"><div class="fill candidate"></div></div></div>
+<hr>
+<div class="validation"><span><span class="check" aria-hidden="true">✓</span>Numerical validation passed</span><span>3/3 pairs</span></div>
+<p class="foot">Preliminary benchmark · Developed by SOLRICKS</p>
+</main>
+<aside style="max-width:768px;margin:12px auto;color:#454545;font:13px/1.5 Arial,sans-serif">
+  <a href="https://github.com/SOLRICKS/ai-benchmark-lab/tree/main/reports/cuda-attention-10000">Benchmark Data</a>
+</aside>
+</body>
+</html>

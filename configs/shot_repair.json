@@ -1,0 +1,19 @@
+{
+  "technology": "shot_repair",
+  "change_description": "Damaged versus repaired clip",
+  "workflows": {
+    "baseline": "../workflows/shot_repair/baseline.api.json",
+    "candidate": "../workflows/shot_repair/candidate.api.json"
+  },
+  "assets": {},
+  "controlled_variables": {
+    "review_required": "Replace with actual seed, prompt, model, input, resolution, frames, fps, precision, sampling and output settings before publishing"
+  },
+  "repeats": 3,
+  "warmups": 0,
+  "order_seed": 2026,
+  "cooldown_s": 10,
+  "sample_interval_s": 0.1,
+  "startup_timeout_s": 180,
+  "timeout_s": 3600
+}

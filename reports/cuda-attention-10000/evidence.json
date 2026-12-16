@@ -1,0 +1,137 @@
+{
+  "run_id": "cuda_attention-1e5d2ee12f17",
+  "status": "preliminary",
+  "spec": {
+    "workload": "attention",
+    "mode": "warm",
+    "size": 2048,
+    "heads": 8,
+    "head_dim": 64,
+    "repeats": 3,
+    "iterations": 10000,
+    "seed": 1000,
+    "interval": 0.1,
+    "cooldown": 5,
+    "timeout": 900,
+    "dtype": "float16",
+    "warmups": 3
+  },
+  "native_source_sha256": "26d29a179c3d99cf3f271c39766c9c0301dc1de1d8bb08297e10bd19f012b10c",
+  "original_spec_sha256": "e22980677afed1e92d16f0ec3adb4e8682450402002eb8ab526a0574949e5df8",
+  "original_git_commit": null,
+  "software": {
+    "torch": "2.14.1+cu130",
+    "cuda_build": "13.0",
+    "driver": "621.47",
+    "os": "Windows 11",
+    "python": "3.14.10"
+  },
+  "baseline": "PyTorch SDPA math backend",
+  "candidate": "PyTorch SDPA automatic dispatch",
+  "measurement_scope": "CUDA operation block only; Python/Torch startup, input preparation, warmup and output serialization excluded. Cold = zero warmup, not process startup time. Fresh worker per arm. CUDA event time includes device stream timeline.",
+  "metrics": {
+    "wall_time_s": {
+      "unit": "s",
+      "pairs": 3,
+      "baseline_median": 20.244828000082634,
+      "candidate_median": 2.204231899930164,
+      "baseline_min": 20.23069940006826,
+      "baseline_max": 20.252029199968092,
+      "candidate_min": 2.1973339000251144,
+      "candidate_max": 2.208363000070676,
+      "paired_reduction_pct_median": 89.11212335357372
+    },
+    "cuda_event_time_s": {
+      "unit": "s",
+      "pairs": 3,
+      "baseline_median": 20.2444375,
+      "candidate_median": 2.20399267578125,
+      "baseline_min": 20.2303203125,
+      "baseline_max": 20.25162109375,
+      "candidate_min": 2.197045166015625,
+      "candidate_max": 2.20809912109375,
+      "paired_reduction_pct_median": 89.11309501298196
+    },
+    "mean_operation_ms": {
+      "unit": "ms",
+      "pairs": 3,
+      "baseline_median": 2.0244828000082635,
+      "candidate_median": 0.2204231899930164,
+      "baseline_min": 2.023069940006826,
+      "baseline_max": 2.025202919996809,
+      "candidate_min": 0.21973339000251144,
+      "candidate_max": 0.2208363000070676,
+      "paired_reduction_pct_median": 89.11212335357372
+    },
+    "peak_torch_allocated_bytes": {
+      "unit": "GiB",
+      "pairs": 3,
+      "baseline_median": 0.3106846809387207,
+      "candidate_median": 0.007813453674316406,
+      "baseline_min": 0.3106846809387207,
+      "baseline_max": 0.3106846809387207,
+      "candidate_min": 0.007813453674316406,
+      "candidate_max": 0.007813453674316406,
+      "paired_reduction_pct_median": 97.48508563386248
+    },
+    "peak_torch_reserved_bytes": {
+      "unit": "GiB",
+      "pairs": 3,
+      "baseline_median": 0.322265625,
+      "candidate_median": 0.021484375,
+      "baseline_min": 0.322265625,
+      "baseline_max": 0.322265625,
+      "candidate_min": 0.021484375,
+      "candidate_max": 0.021484375,
+      "paired_reduction_pct_median": 93.33333333333333
+    },
+    "peak_process_tree_rss_bytes": {
+      "unit": "GiB",
+      "pairs": 3,
+      "baseline_median": 0.8380203247070312,
+      "candidate_median": 0.6641769409179688,
+      "baseline_min": 0.8379364013671875,
+      "baseline_max": 0.8380622863769531,
+      "candidate_min": 0.663604736328125,
+      "candidate_max": 0.6658859252929688,
+      "paired_reduction_pct_median": 20.73659291632523
+    }
+  },
+  "numerical_validation": [
+    {
+      "pair": 1,
+      "max_abs_error": 0.0001220703125,
+      "rmse": 1.1109040100966247e-05,
+      "relative_rmse": 0.0003021339605297498,
+      "relative_rmse_limit": 0.005,
+      "within_tolerance": true,
+      "identical": false
+    },
+    {
+      "pair": 2,
+      "max_abs_error": 0.0001220703125,
+      "rmse": 1.1109040100966247e-05,
+      "relative_rmse": 0.0003021339605297498,
+      "relative_rmse_limit": 0.005,
+      "within_tolerance": true,
+      "identical": false
+    },
+    {
+      "pair": 3,
+      "max_abs_error": 0.0001220703125,
+      "rmse": 1.1109040100966247e-05,
+      "relative_rmse": 0.0003021339605297498,
+      "relative_rmse_limit": 0.005,
+      "within_tolerance": true,
+      "identical": false
+    }
+  ],
+  "limitations": [
+    "GPU identity and total capacity withheld from this public extract at publisher request; exact hardware reproduction is limited.",
+    "Substantial pre-existing device memory usage; no clean-device validation.",
+    "Board-level energy and temperature are not published as comparative claims.",
+    "The selected automatic kernel was not independently identified.",
+    "Synthetic tensor workload; not a node, LoRA, or full-model inference result.",
+    "Original run predates repository initialization."
+  ]
+}

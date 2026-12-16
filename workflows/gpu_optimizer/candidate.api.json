@@ -1,0 +1,162 @@
+{
+  "661": {
+    "class_type": "PrimitiveStringMultiline",
+    "inputs": {
+      "value": "A cinematic mountain landscape at sunrise, photorealistic"
+    }
+  },
+  "662": {
+    "class_type": "SolricksSafetyChecker",
+    "inputs": {
+      "prompt": [
+        "661",
+        0
+      ]
+    }
+  },
+  "28": {
+    "class_type": "UNETLoader",
+    "inputs": {
+      "unet_name": "zImageTurbo_turbo.safetensors",
+      "weight_dtype": "default"
+    }
+  },
+  "30": {
+    "class_type": "CLIPLoader",
+    "inputs": {
+      "clip_name": "qwen_3_4b_fp8_mixed.safetensors",
+      "type": "lumina2",
+      "device": "default"
+    }
+  },
+  "29": {
+    "class_type": "VAELoader",
+    "inputs": {
+      "vae_name": "zImageTurboVAE_v10.safetensors"
+    }
+  },
+  "27": {
+    "class_type": "CLIPTextEncode",
+    "inputs": {
+      "clip": [
+        "30",
+        0
+      ],
+      "text": [
+        "662",
+        0
+      ]
+    }
+  },
+  "69": {
+    "class_type": "CLIPTextEncode",
+    "inputs": {
+      "clip": [
+        "30",
+        0
+      ],
+      "text": ""
+    }
+  },
+  "68": {
+    "class_type": "ConditioningConcat",
+    "inputs": {
+      "conditioning_to": [
+        "27",
+        0
+      ],
+      "conditioning_from": [
+        "69",
+        0
+      ]
+    }
+  },
+  "13": {
+    "class_type": "EmptySD3LatentImage",
+    "inputs": {
+      "width": 1024,
+      "height": 1024,
+      "batch_size": 1
+    }
+  },
+  "11": {
+    "class_type": "ModelSamplingAuraFlow",
+    "inputs": {
+      "model": [
+        "28",
+        0
+      ],
+      "shift": 3,
+      "sampling": "flow"
+    }
+  },
+  "3": {
+    "class_type": "KSampler",
+    "inputs": {
+      "model": [
+        "663",
+        0
+      ],
+      "seed": 1000,
+      "steps": 8,
+      "cfg": 1,
+      "sampler_name": "res_multistep",
+      "scheduler": "simple",
+      "denoise": 1,
+      "positive": [
+        "68",
+        0
+      ],
+      "negative": [
+        "68",
+        0
+      ],
+      "latent_image": [
+        "13",
+        0
+      ]
+    }
+  },
+  "199": {
+    "class_type": "VAEDecode",
+    "inputs": {
+      "samples": [
+        "3",
+        0
+      ],
+      "vae": [
+        "29",
+        0
+      ]
+    }
+  },
+  "65": {
+    "class_type": "SaveImage",
+    "inputs": {
+      "images": [
+        "199",
+        0
+      ],
+      "filename_prefix": "benchmark"
+    }
+  },
+  "663": {
+    "class_type": "GPUOptimizer",
+    "inputs": {
+      "model": [
+        "11",
+        0
+      ],
+      "mode": "Optimize",
+      "preview": "Disabled",
+      "precise_timing": false,
+      "attention_backend": "Preserve",
+      "compile_mode": "Off",
+      "collect_telemetry": false,
+      "dry_run": false,
+      "runtime_profile": false,
+      "gemm_optimization": false,
+      "memory_scheduling": false
+    }
+  }
+}

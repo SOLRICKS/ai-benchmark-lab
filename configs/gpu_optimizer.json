@@ -1,0 +1,45 @@
+{
+  "technology": "gpu_optimizer",
+  "change_description": "Native ComfyUI versus GPUOptimizer v0.6.0 Optimize mode; native attention retained, memory scheduling/GEMM/compile/reuse/sparse disabled. Check server logs for actual fusion or fallback.",
+  "workflows": {
+    "baseline": "../workflows/gpu_optimizer/baseline.api.json",
+    "candidate": "../workflows/gpu_optimizer/candidate.api.json"
+  },
+  "assets": {
+    "diffusion_model": "__RUN_PREPARE_FIRST__/zImageTurbo_turbo.safetensors",
+    "text_encoder": "__RUN_PREPARE_FIRST__/qwen_3_4b_fp8_mixed.safetensors",
+    "vae": "__RUN_PREPARE_FIRST__/zImageTurboVAE_v10.safetensors"
+  },
+  "controlled_variables": {
+    "source_workflow_sha256": "70f2c47123d861da6e411044f85f8653d05d9f10b4ace8d1d1f99ec8f9c3dea2",
+    "model": "zImageTurbo_turbo.safetensors",
+    "text_encoder": "qwen_3_4b_fp8_mixed.safetensors",
+    "vae": "zImageTurboVAE_v10.safetensors",
+    "weight_dtype": "default",
+    "seed": 1000,
+    "width": 1024,
+    "height": 1024,
+    "batch_size": 1,
+    "steps": 8,
+    "cfg": 1,
+    "sampler": "res_multistep",
+    "scheduler": "simple",
+    "shift": 3,
+    "sampling": "flow",
+    "denoise": 1,
+    "prompt": "A cinematic mountain landscape at sunrise, photorealistic",
+    "negative_conditioning": "Same concatenated conditioning as positive, as in original workflow",
+    "upscale": false,
+    "save_format": "PNG",
+    "optimizer_mode": "Optimize",
+    "memory_scheduling": false,
+    "measurement": "cold prompt; no warmup; model loading and PNG save included; server startup excluded"
+  },
+  "repeats": 3,
+  "warmups": 0,
+  "order_seed": 2026,
+  "cooldown_s": 10,
+  "sample_interval_s": 0.1,
+  "startup_timeout_s": 180,
+  "timeout_s": 3600
+}
